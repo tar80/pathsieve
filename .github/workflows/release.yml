@@ -1,0 +1,20 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - run: Compress-Archive -Path target/release/pathsieve.exe, README.md, LICENSE, pathsieve.ini.sample -DestinationPath pathsieve-${{ github.ref_name }}-x64.zip
+      - run: gh release create "${{ github.ref_name }}" "pathsieve-${{ github.ref_name }}-x64.zip" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
