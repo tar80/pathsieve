@@ -1,0 +1,24 @@
+; pathsieve.exe と同じフォルダに pathsieve.ini として配置します
+
+[GENERAL]
+RuleFilePath=.\ScanRule.ini
+PathFilePath=.\PPXUPATH.TXT
+; 追加するファイル。1行に1パスで繰り返し指定できます
+; 候補リストの前に挿入
+PrependFile=
+; 候補リストの後に追加
+AppendFile=
+; システムフォルダ･隠し属性を対象とするかどうか [0=しない|1=する]
+ScanHidden=0
+; フォルダの末尾に区切りを付けるかどうか [0=つけない|1=つける]
+TrailingSeparator=0
+; 区切りの指定 [0=backslash|1=slash]
+UseSlash=0
+; 改行コードの指定 [crlf|lf]
+LineEnding=crlf
+; cui実行時に進捗及びエラーメッセージを表示 [0=非表示|1=表示]
+ProgressShow=1
+; 進捗の更新ミリ秒
+ProgressIntervalMs=100
+; ScanRule.iniで使用する区切り文字列
+DelimiterString=,
