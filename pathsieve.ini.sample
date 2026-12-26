@@ -2,8 +2,8 @@
 
 [GENERAL]
 RuleFilePath=.\ScanRule.ini
-PathFilePath=.\PPXUPATH.TXT
-; 追加するファイル。1行に1パスで繰り返し指定できます
+PathFilePath=.\pathsieve.txt
+; 追加するファイル。1行1パスで繰り返し指定できます
 ; 候補リストの前に挿入
 PrependFile=
 ; 候補リストの後に追加
